@@ -7,34 +7,26 @@ function init(){
 }
 function initListeners(){
     canvas.addEventListener("click", (e)=>{
-        console.log(turn, "en échec ?", isInCheck(turn))
-        
-        let x = e.offsetX;
-        let y = e.offsetY;
-        let parsedCords = parseCords(x,y)
-        let currentPieceX=selectedPiece["cords"][0]
-        let currentPieceY=selectedPiece["cords"][1]
-        let actualX=parsedCords[0]
-        let actualY=parsedCords[1]
-        let pieceName=pieces[actualX+actualY*gridHeight]
-        for(var move of selectedPiece["possibleMoves"]){
-            let moveX=move[0]
-            let moveY=move[1]
-            
-            if(actualX==moveX && actualY==moveY){
-                pieces[moveX+moveY*gridHeight]=selectedPiece["name"]
-                pieces[currentPieceX+currentPieceY*gridHeight]="null"
-                turn = turn === "white" ? "black" : "white"
-                deselect()
-            }
-        }
-        if(pieceName!="null"){
-            select(actualX, actualY)
-        }
-        if(actualX==currentPieceX && actualY==currentPieceY){
+        if (animating) return   // on ignore les clics pendant l'animation
+
+        const [x, y] = parseCords(e.offsetX, e.offsetY)
+        const [fromX, fromY] = selectedPiece.cords
+        const captured = getPiece(x, y)
+        const isCapture = captured !== "null"
+        const isMove = selectedPiece.possibleMoves.some(([mx, my]) => mx === x && my === y)
+
+        if (isMove) {
+            pieces[x + y * gridWidth] = selectedPiece.name
+            pieces[fromX + fromY * gridWidth] = "null"
+            turn = turn === "white" ? "black" : "white"
             deselect()
+            if (captured !== "null") jumpAttack(fromX, fromY, x, y, captured)
+            else animateMove(fromX, fromY, x, y, captured)
+        } else {
+            if (x === fromX && y === fromY) deselect()
+            else select(x, y)
+            draw()
         }
-        draw()
     })
 }
 function initPieces(){
