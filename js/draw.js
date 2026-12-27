@@ -25,7 +25,6 @@ function drawPossibleMoves(x,y,piece){
         ctx.beginPath();
         ctx.arc((0.5+move[0])*cellSize,(0.5+move[1])*cellSize,cellSize/6,0,Math.PI*2)
         ctx.fill()
-        console.log("yay")
     }
 }
 

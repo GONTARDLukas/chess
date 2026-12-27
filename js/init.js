@@ -7,6 +7,8 @@ function init(){
 }
 function initListeners(){
     canvas.addEventListener("click", (e)=>{
+        console.log(turn, "en échec ?", isInCheck(turn))
+        
         let x = e.offsetX;
         let y = e.offsetY;
         let parsedCords = parseCords(x,y)
@@ -22,6 +24,7 @@ function initListeners(){
             if(actualX==moveX && actualY==moveY){
                 pieces[moveX+moveY*gridHeight]=selectedPiece["name"]
                 pieces[currentPieceX+currentPieceY*gridHeight]="null"
+                turn = turn === "white" ? "black" : "white"
                 deselect()
             }
         }
@@ -31,9 +34,7 @@ function initListeners(){
         if(actualX==currentPieceX && actualY==currentPieceY){
             deselect()
         }
-
         draw()
-        console.log(pieces)
     })
 }
 function initPieces(){
@@ -49,7 +50,6 @@ function initSprites(){
     const promises = []
     for(const color of ['white', 'black']){
         for(const name of piecesName){
-            console.log(`src/${color}-${name}.svg`)
             promises.push(new Promise((resolve, reject) => {
                 const img = new Image();
                 img.onload = () => { piecesImage[color+'-'+name] = img; resolve(); };

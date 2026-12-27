@@ -18,6 +18,7 @@ const diagonal = [[1, 1], [1, -1], [-1, 1], [-1, -1]]
 const allDirs = [...straight, ...diagonal]
 const jumps = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]]
 
+let turn = "white"
 const selectedPiece = {
     name:"null",
     cords:[],

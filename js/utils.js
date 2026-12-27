@@ -41,11 +41,11 @@ function parseCords(x,y){
 
 function select(x, y){
     const name = getPiece(x, y)
+    if (!name.startsWith(turn)) return deselect()   // case vide ou pièce adverse
     const [color, type] = name.split("-")
     selectedPiece.name = name
     selectedPiece.cords = [x, y]
     selectedPiece.possibleMoves = getLegalMoves(x, y)
-    console.log(moveGenerators[type](x, y, color))
 }
 function deselect(){
     selectedPiece.name = "null"
@@ -74,8 +74,6 @@ function getPawnMoves(x, y,  color){
             moves.push([nextX, y+dir])
         }
     }
-    console.log(moves)
-    selectedPiece["possibleMoves"]=moves
     return moves
 }
 
@@ -89,7 +87,6 @@ function isInCheck(color){
         const [enemy, type] = piece.split("-")
         const x = i % gridWidth
         const y = Math.floor(i / gridWidth)
-        console.log(piece,enemy,type)
         return moveGenerators[type](x,y, enemy).some((move)=>{
             return move[0]==kx && move[1]==ky
         })
