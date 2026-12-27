@@ -1,10 +1,18 @@
+@import url("../style/colors.css");
+@import url("../style/constants.css");
+@import url("../style/menu.css");
 *{
+    font-family: "Inter";
     padding: 0;
     margin: 0;
+}
+p,a,h1,h2 {
+    color:var(--text);
 }
 body{
     width: auto;
     height: 100vh;
+    background: var(--green-1);
 }
 canvas{
     display: flex;

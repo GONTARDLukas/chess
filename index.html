@@ -7,7 +7,23 @@
     <link rel="stylesheet" href="style/global.css">
 </head>
 <body>
-    <canvas id="chessboard"></canvas>
+    <div class="gameboard">
+        <div id="replayMenu">
+            <p class="title">GAME <span id="gamestate">OVER</span> !</p>
+            <p>Do you want to replay ?</p>
+            <div class="choice">
+                <button onclick="replay">Replay</button>
+                <button onclick="exit">Exit</button>
+            </div>
+        </div>
+        <div id="mask">        
+
+        </div>
+        <canvas id="chessboard">
+        </canvas>
+
+    </div>
+    
     <script src="js/draw.js"></script>
     <script src="js/gamestate.js"></script>
 

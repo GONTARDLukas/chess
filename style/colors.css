@@ -1,0 +1,34 @@
+:root {
+    --green-1: #0d130b;
+    --green-2: #141a12;
+    --green-3: #1c2a16;
+    --green-4: #203a14;
+    --green-5: #284919;
+    --green-6: #31581e;
+    --green-7: #396823;
+    --green-8: #427b26;
+    --green-9: #70cb43;
+    --green-10: #65c036;
+    --green-11: #77d24b;
+    --green-12: #c1f2ad;
+  
+    --green-a1: #00bb0003;
+    --green-a2: #5ef72b0a;
+    --green-a3: #79fe411b;
+    --green-a4: #68ff232c;
+    --green-a5: #73ff333c;
+    --green-a6: #7bfd3d4d;
+    --green-a7: #7efd425e;
+    --green-a8: #7fff4072;
+    --green-a9: #8afe50c8;
+    --green-a10: #83ff44bc;
+    --green-a11: #8fff59cf;
+    --green-a12: #cafeb5f2;
+  
+    --green-contrast: #182613;
+    --green-surface: #17231380;
+    --green-indicator: #70cb43;
+    --green-track: #70cb43;
+    --text:white;
+  }
+  

@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+.title{
+    font-size: 25px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+.gameboard{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+#replayMenu{
+    position: absolute;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--green-3);
+    padding: 25px 50px;
+    border-radius: 5px;
+    border: solid 2px var(--green-11)
+}
+#mask{
+    z-index: 0;
+    position: absolute;
+    width: var(--canvasWidth);
+    height: var(--canvasHeight);
+    background: black;
+    opacity: 65%;
+}
+.choice button{
+    margin: 25px 25px;
+    font-size: 15px;
+    padding: 12.5px 25px;
+    border-radius: 5px;
+    background: var(--green-a3);
+    color: var(--text);
+    border: 1px solid var(--green-a7);
+    margin-bottom: 0px;
+}
+
+.choice button:hover {
+    background: var(--green-a5);
+}
+
+.choice button:first-child {
+    background: var(--green-9);
+    color: var(--green-contrast);
+    border-color: var(--green-9);
+}
+
+.choice button:first-child:hover {
+    background: var(--green-10);
+}
