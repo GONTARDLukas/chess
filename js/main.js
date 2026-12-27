@@ -1,5 +1,8 @@
 const canvas = document.getElementById("chessboard")
+
+
 const ctx = canvas.getContext("2d")
+hideReplayMenu()
 
 const gridWidth=8
 const gridHeight=8

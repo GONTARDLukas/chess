@@ -53,6 +53,9 @@ function mateEffect(loser){
         }, Math.random() * 600)
     })
     showText("ÉCHEC ET MAT", 3000)
+    setTimeout(function(){
+        showReplayMenu()
+    }, 3100);
 }
 
 function hasLegalMoves(color){
