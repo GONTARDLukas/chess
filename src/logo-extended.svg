@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 48">
+  <rect width="184" height="48" rx="10" fill="#111827"/>
+  <path fill="#baca44" d="M13 7h5v4h3.5V7h5v4H30V7h5v11l-3 3v14l4 3v4H12v-4l4-3V21l-3-3z"/>
+  <text x="24" y="32" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#111827">LG</text>
+  <text x="48" y="34" font-family="Arial, sans-serif" font-size="30" font-weight="bold" textLength="124" lengthAdjust="spacingAndGlyphs" fill="#ffffff">CHESS</text>
+</svg>

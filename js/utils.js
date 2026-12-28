@@ -24,8 +24,16 @@ function choosePromotion(color){
         document.body.append(overlay)
     })
 }
-function resetBoard(){
+function resetGame(){
+    touched.clear()
+    enPassant = null
     initPieces()
+    turn = "white"
+    gameOver = false
+    deselect()
+    hideReplayMenu()
+    updateCount()
+    draw()
 }
 function isInside(x, y){
     return x >= 0 && x < gridWidth && y >= 0 && y < gridHeight
@@ -95,9 +103,10 @@ function getPawnMoves(x, y,  color){
         }
     }
     for (const nextX of [x - 1, x + 1]) {
-        const target = getPiece(nextX, y+dir)
-        if (target !== "null" && !target.startsWith(color)) {
-            moves.push([nextX, y+dir])
+        const target = getPiece(nextX, y + dir)
+        const passing = enPassant && enPassant[0] === nextX && enPassant[1] === y + dir
+        if (passing || (target !== "null" && !target.startsWith(color))) {
+            moves.push([nextX, y + dir])
         }
     }
     return moves
@@ -125,16 +134,42 @@ function getLegalMoves(x, y){
     const piece = pieces[from]
     const [color, type] = piece.split("-")
 
-    return moveGenerators[type](x, y, color).filter(([nx, ny]) => {
-        const to = nx + ny * gridWidth
-        const captured = pieces[to]
-
-        pieces[to] = piece          // on essaie le coup
+    const moves = moveGenerators[type](x, y, color).filter(([nx, ny]) => {
+        const before = [...pieces]
+        if (type === "pawn" && nx !== x && getPiece(nx, ny) === "null") {
+            pieces[nx + y * gridWidth] = "null"   // en passant
+        }
+        pieces[nx + ny * gridWidth] = piece
         pieces[from] = "null"
         const safe = !isInCheck(color)
-        pieces[from] = piece        // on annule
-        pieces[to] = captured
-
+        pieces.splice(0, 64, ...before)
         return safe
     })
+
+    if (type === "king") moves.push(...getCastles(x, y, color))
+    return moves
+}
+
+function getCastles(x, y, color){
+    const row = color === "white" ? 7 : 0
+    if (x !== 4 || y !== row || touched.has(4 + row * gridWidth) || isInCheck(color)) return []
+
+    // le roi serait-il attaqué sur la colonne col ?
+    const attacked = col => {
+        const before = [...pieces]
+        pieces[4 + row * gridWidth] = "null"
+        pieces[col + row * gridWidth] = `${color}-king`
+        const result = isInCheck(color)
+        pieces = before
+        return result
+    }
+
+    const castles = []
+    for (const [rookX, empty, path] of [[7, [5, 6], [5, 6]], [0, [1, 2, 3], [3, 2]]]) {
+        if (getPiece(rookX, row) !== `${color}-rook` || touched.has(rookX + row * gridWidth)) continue
+        if (empty.every(col => getPiece(col, row) === "null") && !path.some(attacked)) {
+            castles.push([path[1] === 6 ? 6 : 2, row])
+        }
+    }
+    return castles
 }

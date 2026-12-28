@@ -1,6 +1,8 @@
 let gameOver = false
 const startCount = { pawn: 8, knight: 2, bishop: 2, rook: 2, queen: 1 }
 const values = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9 }
+let touched = new Set()
+let enPassant = null
 function material(color){
     let piecesLeft =  pieces
     .filter(p => p.startsWith(color))
@@ -55,8 +57,8 @@ function checkEffect(color){
     const glow = document.createElement("div")
     Object.assign(glow.style, {
         position: "fixed",
-        left: `${toView(rect.left) + (k % gridWidth) * size}px`,
-        top: `${toView(rect.top) + Math.floor(k / gridWidth) * size}px`,
+        left: `${rect.left + toView(k % gridWidth) * size}px`,
+        top: `${rect.top + toView(Math.floor(k / gridWidth)) * size}px`,
         width: `${size}px`, height: `${size}px`,
         background: "radial-gradient(red, transparent 70%)",
         pointerEvents: "none"
@@ -104,23 +106,54 @@ function afterMove(delay = 0){
 
     setTimeout(() => {
         if (stuck && check) mateEffect(color)
-        else if (stuck) showText("PAT", 2000)
+        else if (stuck) {
+        showText("PAT", 2000)
+        setTimeout(showReplayMenu, 2100)
+        }
         else if (check) checkEffect(color)
     }, delay)
 }
+function play(move){
+    if (move.rematch) {
+        if (gameOver) resetGame()
+        return
+    }
+    const { fromX, fromY, x, y, promotion } = move
 
-function play({ fromX, fromY, x, y, promotion }){
     if (getPiece(fromX, fromY) === "null") {
         console.warn("coup ignoré, case de départ vide :", fromX, fromY, "->", x, y)
         return
     }
 
-    const captured = getPiece(x, y)
-    pieces[x + y * gridWidth] = getPiece(fromX, fromY)
-    pieces[fromX + fromY * gridWidth] = "null"
-    if (promotions.includes(promotion)) {
-        pieces[x + y * gridWidth] = `${turn}-${promotion}`
+    const piece = getPiece(fromX, fromY)
+    const [color, type] = piece.split("-")
+    let captured = getPiece(x, y)
+
+    // prise en passant : le pion pris est à côté du départ, pas à l'arrivée
+    const isEnPassant = type === "pawn" && x !== fromX && captured === "null"
+    if (isEnPassant) {
+        const victim = getPiece(x, fromY)
+        pieces[x + fromY * gridWidth] = "null"
+        flyPiece(victim, x, fromY)
+        setTimeout(() => updateCount(), 1200)
     }
+
+    pieces[x + y * gridWidth] = piece
+    pieces[fromX + fromY * gridWidth] = "null"
+    if (promotions.includes(promotion)) pieces[x + y * gridWidth] = `${color}-${promotion}`
+
+    // roque : le roi avance de 2 cases, la tour passe de l'autre côté
+    if (type === "king" && Math.abs(x - fromX) === 2) {
+        const rookFrom = (x > fromX ? 7 : 0) + y * gridWidth
+        const rookTo = (fromX + x) / 2 + y * gridWidth
+        pieces[rookTo] = pieces[rookFrom]
+        pieces[rookFrom] = "null"
+    }
+
+    touched.add(fromX + fromY * gridWidth)
+    touched.add(x + y * gridWidth)
+    enPassant = type === "pawn" && Math.abs(y - fromY) === 2 ? [x, (y + fromY) / 2] : null
+
     turn = turn === "white" ? "black" : "white"
     deselect()
     if (captured !== "null") jumpAttack(fromX, fromY, x, y, captured)

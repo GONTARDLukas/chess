@@ -58,7 +58,12 @@ function showGuestMenu(){
 }
 
 function cancelAndReset(){
-    initPieces();
+    resetGame()
     showUserMenu();
+}
 
+function replay(){
+    resetGame()
+    hideReplayMenu()
+    sendMove({ rematch: true, fromX: 0, fromY: 0, x: 0, y: 0 })
 }

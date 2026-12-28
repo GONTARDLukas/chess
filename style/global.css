@@ -26,6 +26,10 @@ canvas{
     align-items: center;
     margin: auto auto;
 }
+.logo {
+    width: min(280px, 100%);
+    margin-bottom: 16px;
+}
 @media (prefers-reduced-motion: no-preference) {
     body { animation: scroll 20s linear infinite; }
 }
