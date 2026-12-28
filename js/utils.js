@@ -23,6 +23,10 @@ function slide(x, y, color, directions){
     }
     return moves
 }
+
+function toView(v){
+    return myColor === "black" ? 7 - v : v
+}
 function capture(){
 
 }
@@ -35,7 +39,8 @@ function step(x, y, color, offsets){
 
 
 function parseCords(x,y){
-    return [Math.floor(x/cellSize), Math.floor(y/cellSize)]
+    const size = canvas.clientWidth / gridWidth
+    return [Math.floor(x / size), Math.floor(y / size)]
 }
 
 

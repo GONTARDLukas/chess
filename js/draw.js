@@ -23,20 +23,20 @@ function drawPossibleMoves(x,y,piece){
     let moves=[]
     for(var move of selectedPiece.possibleMoves){
         ctx.beginPath();
-        ctx.arc((0.5+move[0])*cellSize,(0.5+move[1])*cellSize,cellSize/6,0,Math.PI*2)
+        ctx.arc((0.5+toView(move[0]))*cellSize, (0.5+toView(move[1]))*cellSize, cellSize/6, 0, Math.PI*2)
         ctx.fill()
     }
 }
 
 function drawHighlight(x,y){
     ctx.fillStyle=highlight;
-    ctx.fillRect(x*cellSize,y*cellSize, cellSize, cellSize)
+    ctx.fillRect(toView(x)*cellSize, toView(y)*cellSize, cellSize, cellSize)
 }
 
 function drawPieces(){
     pieces.forEach((piece, i) => {
         if(piece!="null")
-        ctx.drawImage(piecesImage[piece], (i*cellSize)%(cellSize*gridWidth), Math.floor(i/gridHeight)*cellSize, cellSize, cellSize)
+        ctx.drawImage(piecesImage[piece], toView(i % gridWidth)*cellSize, toView(Math.floor(i/gridWidth))*cellSize, cellSize, cellSize)
     })
     drawPossibleMoves(selectedPiece["cords"][0], selectedPiece["cords"][1], selectedPiece["name"]);
 

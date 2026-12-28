@@ -1,6 +1,8 @@
 
 let animating = false
 function flyPiece(name, x, y){
+    x = toView(x)
+    y = toView(y)
     const rect = canvas.getBoundingClientRect()
     const size = rect.width / gridWidth
     const img = piecesImage[name].cloneNode()
@@ -25,6 +27,8 @@ function flyPiece(name, x, y){
     ], 1200).onfinish = () => img.remove()
 }
 function animateMove(fromX, fromY, toX, toY, captured){
+    const vx = toView(fromX), vy = toView(fromY)
+    const wx = toView(toX), wy = toView(toY)
     const i = toX + toY * gridWidth
     const piece = pieces[i]
     const start = performance.now()
@@ -38,8 +42,8 @@ function animateMove(fromX, fromY, toX, toY, captured){
         pieces[i] = piece
 
         ctx.drawImage(piecesImage[piece],
-            (fromX + (toX - fromX) * t) * cellSize,
-            (fromY + (toY - fromY) * t) * cellSize,
+            (vx + (wx - vx) * t) * cellSize,
+            (vy + (wy - vy) * t) * cellSize,
             cellSize, cellSize)
 
         if (t < 1) return requestAnimationFrame(frame)
@@ -51,6 +55,8 @@ function animateMove(fromX, fromY, toX, toY, captured){
     requestAnimationFrame(frame)
 }
 function editEffect(x, y){
+    x = toView(x)
+    y = toView(y)
     // le zoom vise la case de l'impact
     canvas.style.transformOrigin =
         `${(x + 0.5) / gridWidth * 100}% ${(y + 0.5) / gridHeight * 100}%`
@@ -65,6 +71,8 @@ function editEffect(x, y){
     ], { duration: 900, easing: "ease-out" })
 }
 function jumpAttack(fromX, fromY, toX, toY, captured){
+    const vx = toView(fromX), vy = toView(fromY)
+    const wx = toView(toX), wy = toView(toY)
     const i = toX + toY * gridWidth
     const piece = pieces[i]              // déjà déplacée dans le tableau
     const rect = canvas.getBoundingClientRect()
@@ -79,8 +87,8 @@ function jumpAttack(fromX, fromY, toX, toY, captured){
 
     Object.assign(img.style, {
         position: "fixed",
-        left: `${rect.left + fromX * size}px`,
-        top: `${rect.top + fromY * size}px`,
+        left: `${rect.left + vx * size}px`,
+        top: `${rect.top + vy * size}px`,
         width: `${size}px`,
         height: `${size}px`,
         pointerEvents: "none",
@@ -93,8 +101,8 @@ function jumpAttack(fromX, fromY, toX, toY, captured){
     for (let k = 0; k <= 20; k++) {
         const t = k / 20
         const height = 4 * t * (1 - t)   // 0 → 1 → 0
-        const dx = (toX - fromX) * size * t
-        const dy = (toY - fromY) * size * t - height * 150
+        const dx = (wx - vx) * size * t
+        const dy = (wy - vy) * size * t - height * 150
         frames.push({ transform: `translate(${dx}px, ${dy}px) scale(${1 + height})` })
     }
 

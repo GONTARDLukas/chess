@@ -1,27 +1,25 @@
 
+
 function init(){
     initPieces()
     initListeners()
-    initSprites().then(draw)
-
+    initSprites().then(() => {
+        draw()
+        ready = true
+    })
 }
 function initListeners(){
     canvas.addEventListener("click", (e)=>{
-        if (animating) return   // on ignore les clics pendant l'animation
+        if (animating || turn !==myColor) return   // on ignore les clics pendant l'animation
 
-        const [x, y] = parseCords(e.offsetX, e.offsetY)
+        const [x, y] = parseCords(e.offsetX, e.offsetY).map(toView)
         const [fromX, fromY] = selectedPiece.cords
-        const captured = getPiece(x, y)
-        const isCapture = captured !== "null"
         const isMove = selectedPiece.possibleMoves.some(([mx, my]) => mx === x && my === y)
 
         if (isMove) {
-            pieces[x + y * gridWidth] = selectedPiece.name
-            pieces[fromX + fromY * gridWidth] = "null"
-            turn = turn === "white" ? "black" : "white"
+            sendMove({ fromX, fromY, x, y })
             deselect()
-            if (captured !== "null") jumpAttack(fromX, fromY, x, y, captured)
-            else animateMove(fromX, fromY, x, y, captured)
+            draw()
         } else {
             if (x === fromX && y === fromY) deselect()
             else select(x, y)
@@ -52,3 +50,4 @@ function initSprites(){
     }
     return Promise.all(promises)
 }
+init()

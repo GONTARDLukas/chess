@@ -1,5 +1,12 @@
 let gameOver = false
-
+const startCount = { pawn: 8, knight: 2, bishop: 2, rook: 2, queen: 1 }
+const values = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9 }
+function material(color){
+    let piecesLeft =  pieces
+    .filter(p => p.startsWith(color))
+    let count = piecesLeft.sum((p)=>values[p.split("-")[1]]??0)
+    return count
+}
 function showText(text, duration){
     const div = document.createElement("div")
     div.textContent = text
@@ -76,4 +83,19 @@ function afterMove(delay = 0){
         else if (stuck) showText("PAT", 2000)
         else if (check) checkEffect(color)
     }, delay)
+}
+
+function play({ fromX, fromY, x, y }){
+    if (getPiece(fromX, fromY) === "null") {
+        console.warn("coup ignoré, case de départ vide :", fromX, fromY, "->", x, y)
+        return
+    }
+    const captured = getPiece(x, y)
+
+    pieces[x + y * gridWidth] = getPiece(fromX, fromY)
+    pieces[fromX + fromY * gridWidth] = "null"
+    turn = turn === "white" ? "black" : "white"
+    deselect()
+    if (captured !== "null") jumpAttack(fromX, fromY, x, y, captured)
+    else animateMove(fromX, fromY, x, y, captured)
 }

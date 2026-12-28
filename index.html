@@ -7,34 +7,67 @@
     <link rel="stylesheet" href="style/global.css">
 </head>
 <body>
-    <div class="gameboard">
-        <div id="replayMenu">
+    <div id="userMenu" class="menu">
+        <p class="title">Veuillez entrer votre pseudo.</p>
+        <input id="username" type="text">
+        <div class="choice">
+            <button onclick="host()">Host the game</button>
+            <button onclick="showGuestMenu()">Enter in a game</button>
+        </div>
+    </div>
+    <div id="hostMenu" class="menu">
+        <p class="title">Votre code d'hôte est :</p>
+        <input id="code"  type="text" readonly>
+        <div class="choice">
+            <button onclick="joinGameRoom()">Valider</button>
+            <button onclick="cancel()">Annuler</button>
+        </div>
+    </div>
+    <div id="guestMenu" class="menu">
+        <p class="title">Veuillez entrer le code de la partie.</p>
+        <input id="codeGuest" type="text">
+        <div class="choice">
+            <button onclick="join()">Valider</button>
+            <button onclick="cancel()">Annuler</button>
+        </div>
+    </div>
+    <div class="gameboard" id="gameboard" >
+        <div id="replayMenu" class="menu">
             <p class="title">GAME <span id="gameState">OVER</span> !</p>
             <p>Do you want to replay ?</p>
             <div class="choice">
                 <button onclick="replay">Replay</button>
-                <button onclick="exit">Exit</button>
+                <button onclick="cancel()">Exit</button>
             </div>
         </div>
         <div id="mask">        
 
         </div>
-        <canvas id="chessboard">
-        </canvas>
+        <div class="game">
+            <p id="oponent">waiting for player...</p>
+            <canvas id="chessboard">
+            </canvas>
+            <p id="player">waiting for player...</p>
+        </div>
+
+
 
     </div>
+
     <script src="js/menu.js"></script>
 
     <script src="js/draw.js"></script>
     <script src="js/gamestate.js"></script>
 
     <script src="js/animation.js"></script>
+    <script type="module" src="js/server.js"></script>
+
+    <script src="js/main.js"></script>
 
     <script src="js/init.js"></script>
 
-    <script src="js/main.js"></script>
-    <script src="js/utils.js"></script>
 
+    <script src="js/utils.js"></script>
 
 </body>
 </html>
