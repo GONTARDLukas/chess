@@ -36,18 +36,24 @@
             <p class="title">GAME <span id="gameState">OVER</span> !</p>
             <p>Do you want to replay ?</p>
             <div class="choice">
-                <button onclick="replay">Replay</button>
-                <button onclick="cancel()">Exit</button>
+                <button onclick="replay()">Replay</button>
+                <button onclick="cancelAndReset()">Exit</button>
             </div>
         </div>
         <div id="mask">        
 
         </div>
         <div class="game">
-            <p id="oponent">waiting for player...</p>
+            <div class="user-info">
+                <p id="oponent">waiting for player...</p>
+                <div id="oponentCaptures" class="pieces"></div>
+            </div>
             <canvas id="chessboard">
             </canvas>
-            <p id="player">waiting for player...</p>
+            <div class="user-info">
+                <p id="player">waiting for player...</p>
+                <div id="playerCaptures" class="pieces"></div>
+            </div>
         </div>
 
 

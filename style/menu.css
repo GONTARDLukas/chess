@@ -1,4 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+#chessboard {
+    border-radius: 6px;
+    box-shadow: 0 20px 60px #0009;
+}
 .gameboard {
     position: relative;
     display: flex;
@@ -92,3 +96,38 @@
     display: flex;
     flex-direction: column;
 }
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+.user-info {
+    margin-top:10px;
+    margin-bottom: 10px;
+}
+.pieces img{
+    height: 25px;
+}
+
+
+.promotion {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #000a;
+}
+.promotion button {
+    width: 72px;
+    height: 72px;
+    padding: 6px;
+    background: #baca44;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.promotion img { width: 100%; height: 100%; }

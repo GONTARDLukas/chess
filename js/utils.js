@@ -6,6 +6,27 @@ const moveGenerators = {
     king:   (x, y, color) => step(x, y, color, allDirs),
     pawn:   getPawnMoves,
 }
+const promotions = ["queen", "rook", "bishop", "knight"]
+
+function choosePromotion(color){
+    return new Promise(resolve => {
+        const overlay = document.createElement("div")
+        overlay.className = "promotion"
+        for (const type of promotions) {
+            const button = document.createElement("button")
+            button.append(piecesImage[`${color}-${type}`].cloneNode())
+            button.onclick = () => {
+                overlay.remove()
+                resolve(type)
+            }
+            overlay.append(button)
+        }
+        document.body.append(overlay)
+    })
+}
+function resetBoard(){
+    initPieces()
+}
 function isInside(x, y){
     return x >= 0 && x < gridWidth && y >= 0 && y < gridHeight
 }

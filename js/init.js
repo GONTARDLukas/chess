@@ -9,7 +9,7 @@ function init(){
     })
 }
 function initListeners(){
-    canvas.addEventListener("click", (e)=>{
+    canvas.addEventListener("click", async (e)=>{
         if (animating || turn !==myColor) return   // on ignore les clics pendant l'animation
 
         const [x, y] = parseCords(e.offsetX, e.offsetY).map(toView)
@@ -17,9 +17,12 @@ function initListeners(){
         const isMove = selectedPiece.possibleMoves.some(([mx, my]) => mx === x && my === y)
 
         if (isMove) {
-            sendMove({ fromX, fromY, x, y })
+            const move = { fromX, fromY, x, y }
+            const isPawn = selectedPiece.name.endsWith("pawn")
             deselect()
             draw()
+            if (isPawn && (y === 0 || y === 7)) move.promotion = await choosePromotion(myColor)
+            sendMove(move)
         } else {
             if (x === fromX && y === fromY) deselect()
             else select(x, y)

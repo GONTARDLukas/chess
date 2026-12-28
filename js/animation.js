@@ -111,6 +111,7 @@ function jumpAttack(fromX, fromY, toX, toY, captured){
         animating = false
         draw()                           // la pièce est posée
         flyPiece(captured, toX, toY)
+        setTimeout(() => updateCount(), 1200) 
         editEffect(toX, toY)
         afterMove(900)
     }

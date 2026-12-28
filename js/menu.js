@@ -56,3 +56,9 @@ function showGuestMenu(){
     hideChessboard();
     guestmenu.style.visibility="visible"
 }
+
+function cancelAndReset(){
+    initPieces();
+    showUserMenu();
+
+}

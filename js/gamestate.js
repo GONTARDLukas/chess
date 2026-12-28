@@ -4,8 +4,32 @@ const values = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9 }
 function material(color){
     let piecesLeft =  pieces
     .filter(p => p.startsWith(color))
-    let count = piecesLeft.sum((p)=>values[p.split("-")[1]]??0)
+    let count = piecesLeft.reduce((s,piece)=>s+(values[piece.split("-")[1]]??0),0)
     return count
+}
+function showCaptures(elementId, color){
+    const enemy = color === "white" ? "black" : "white"
+    const box = document.getElementById(elementId)
+    box.replaceChildren()
+
+    const count = type => pieces.filter(p => p === `${enemy}-${type}`).length
+    const promoted = promotions.reduce((s, t) => s + Math.max(0, count(t) - startCount[t]), 0)
+    
+    for (const [type, start] of Object.entries(startCount)) {
+        let lost = start - count(type)
+        if (type === "pawn") lost -= promoted
+        for (let i = 0; i < lost; i++) box.append(piecesImage[`${enemy}-${type}`].cloneNode())
+    }
+
+
+    const lead = material(color) - material(enemy)
+    if (lead > 0) box.append(` +${lead}`)
+}
+
+function updateCount(){
+    const enemy = myColor === "white" ? "black" : "white"
+    showCaptures("playerCaptures", myColor)
+    showCaptures("oponentCaptures", enemy)
 }
 function showText(text, duration){
     const div = document.createElement("div")
@@ -31,8 +55,8 @@ function checkEffect(color){
     const glow = document.createElement("div")
     Object.assign(glow.style, {
         position: "fixed",
-        left: `${rect.left + (k % gridWidth) * size}px`,
-        top: `${rect.top + Math.floor(k / gridWidth) * size}px`,
+        left: `${toView(rect.left) + (k % gridWidth) * size}px`,
+        top: `${toView(rect.top) + Math.floor(k / gridWidth) * size}px`,
         width: `${size}px`, height: `${size}px`,
         background: "radial-gradient(red, transparent 70%)",
         pointerEvents: "none"
@@ -85,15 +109,18 @@ function afterMove(delay = 0){
     }, delay)
 }
 
-function play({ fromX, fromY, x, y }){
+function play({ fromX, fromY, x, y, promotion }){
     if (getPiece(fromX, fromY) === "null") {
         console.warn("coup ignoré, case de départ vide :", fromX, fromY, "->", x, y)
         return
     }
-    const captured = getPiece(x, y)
 
+    const captured = getPiece(x, y)
     pieces[x + y * gridWidth] = getPiece(fromX, fromY)
     pieces[fromX + fromY * gridWidth] = "null"
+    if (promotions.includes(promotion)) {
+        pieces[x + y * gridWidth] = `${turn}-${promotion}`
+    }
     turn = turn === "white" ? "black" : "white"
     deselect()
     if (captured !== "null") jumpAttack(fromX, fromY, x, y, captured)

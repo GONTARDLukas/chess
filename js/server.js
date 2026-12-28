@@ -83,6 +83,7 @@ function startGame(color){
     hideUserMenu()
     hideHostMenu()
     hideGuestMenu()
+    if (ready) draw()
     showChessboard()
 }
 

@@ -10,13 +10,25 @@ p,a,h1,h2 {
     color:var(--text);
 }
 body{
-    width: auto;
-    height: 100vh;
-    background: var(--green-1);
+    margin: 0;
+    min-height: 100dvh;
+    color: #f2f4e8;
+    background-color: #1f2a18;
+    background-image:
+        radial-gradient(circle at center, #baca4440, transparent 60%),
+        repeating-conic-gradient(#ffffff08 0 25%, transparent 0 50%);
+    background-size: 100% 100%, 120px 120px;
+    background-attachment: fixed;
 }
 canvas{
     display: flex;
     justify-content: center;
     align-items: center;
     margin: auto auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+    body { animation: scroll 20s linear infinite; }
+}
+@keyframes scroll {
+    to { background-position: 0 0, 120px 120px; }
 }
