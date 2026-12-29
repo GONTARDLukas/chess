@@ -1,5 +1,5 @@
 let solo = false
-let botElo = 1600
+let botElo = 1000
 let engine = null 
 
 function startSolo(){
@@ -52,12 +52,32 @@ function loadEngine(){
 // ---------- tour du bot ----------
 function botTurn(){
     console.log("B botTurn", { gameOver, turn })
-    if (gameOver || turn !== "black") return
 
+    if (gameOver || turn !== "black") return
+    // sous 1320 : à 400, environ 7 coups sur 10 sont au hasard
+    if (botElo < 1320 && Math.random() < 1 - botElo / 1320) return randomMove()
     if (!engine) loadEngine()
     engine.postMessage("setoption name UCI_LimitStrength value true")
     engine.postMessage(`setoption name UCI_Elo value ${botElo}`)
     engine.postMessage(`position fen ${toFEN()}`)
     engine.postMessage("go movetime 500")
     console.log("C envoyé", toFEN())
+}
+function randomMove(){
+    const movable = pieces.flatMap((p, i) => {
+        if (!p.startsWith("black")) return []
+        const fromX = i % 8, fromY = Math.floor(i / 8)
+        const targets = getLegalMoves(fromX, fromY)
+        return targets.length ? [{ fromX, fromY, targets }] : []
+    })
+
+    const pick = list => list[Math.floor(Math.random() * list.length)]
+    const { fromX, fromY, targets } = pick(movable)   
+    const [x, y] = pick(targets)                      
+
+    const isPawn = pieces[fromX + fromY * 8].endsWith("pawn")
+    play({ fromX, fromY, x, y, promotion: isPawn && y === 7 ? pick(['knight', 'bishop', 'rook', 'queen']) : undefined })
+}
+function pick(list){
+    return list[Math.floor(Math.random() * list.length)]
 }

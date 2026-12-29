@@ -23,8 +23,13 @@
             <button onclick="showGuestMenu()">Rejoindre une partie</button>
             <button class="botButton" onclick="startSolo()">Jouer contre le bot</button>
             <select class="botElo" onchange="botElo = Number(this.value)">
+                <option value="400">400 Elo</option>
+                <option value="600">600 Elo</option>
+                <option value="800">800 Elo</option>
+                <option value="1000" selected>1000 Elo</option>
+                <option value="1200">1200 Elo</option>
                 <option value="1400">1400 Elo</option>
-                <option value="1600" selected>1600 Elo</option>
+                <option value="1600">1600 Elo</option>
                 <option value="1800">1800 Elo</option>
                 <option value="2000">2000 Elo</option>
             </select>
