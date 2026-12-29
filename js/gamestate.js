@@ -103,7 +103,8 @@ function afterMove(delay = 0){
     const check = isInCheck(color)
     const stuck = !hasLegalMoves(color)
     if (stuck) gameOver = true
-
+    console.log("A afterMove", { solo, color, gameOver })
+    if (solo && color === "black" && !gameOver) setTimeout(botTurn, delay + 1300)
     setTimeout(() => {
         if (stuck && check) mateEffect(color)
         else if (stuck) {

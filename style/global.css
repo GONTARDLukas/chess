@@ -28,8 +28,19 @@ canvas{
 }
 .logo {
     width: min(280px, 100%);
-    margin-bottom: 16px;
+    margin-bottom: 20px;
 }
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px;
+    text-align: center;
+    font-size: 12px;
+    color: #f4f6e6aa;
+}
+footer a { color: #baca44; }
 @media (prefers-reduced-motion: no-preference) {
     body { animation: scroll 20s linear infinite; }
 }

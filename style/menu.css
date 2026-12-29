@@ -25,7 +25,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: min(92vw, 440px);
+    width: min(80vw, 600px);
     max-height: 90dvh;
     overflow-y: auto;
     padding: clamp(16px, 5vw, 32px);
@@ -33,6 +33,12 @@
     border: 2px solid var(--green-11);
     border-radius: 5px;
     text-align: center;
+}
+.menu button, select {
+    height: 46px;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 .menu input {
     font-size: clamp(18px, 5vw, 25px);
@@ -48,7 +54,8 @@
     opacity: 0.65;
 }
 .choice {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
@@ -67,16 +74,7 @@
     width: min(480px, 95vw, 100dvh - 120px);
     aspect-ratio: 1;
 }
-.choice button{
-    margin: 25px 25px;
-    font-size: 15px;
-    padding: 12.5px 25px;
-    border-radius: 5px;
-    background: var(--green-a3);
-    color: var(--text);
-    border: 1px solid var(--green-a7);
-    margin-bottom: 0px;
-}
+
 
 .choice button:hover {
     background: var(--green-a5);
@@ -122,6 +120,7 @@
     background: #000a;
 }
 .promotion button {
+    
     width: 72px;
     height: 72px;
     padding: 6px;
@@ -129,5 +128,25 @@
     border: none;
     border-radius: 8px;
     cursor: pointer;
+}
+select, input{
+    font-size: 15px;
+    padding: 12.5px 25px;
+    border-radius: 5px;
+    background: none;
+    border: solid 1px var(--green-9);
+    color: var(--text);
+}
+select option {
+    background: var(--green-3);
+    color: var(--text);
+}
+.botButton{
+    font-size: 15px;
+    padding: 12.5px 25px;
+    border-radius: 5px;
+    background: var(--green-9);
+    color: var(--green-contrast);
+    border-color: var(--green-9);
 }
 .promotion img { width: 100%; height: 100%; }

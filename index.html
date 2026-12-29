@@ -9,12 +9,22 @@
 </head>
 <body>
     <div id="userMenu" class="menu">
-        <p class="title">Veuillez entrer votre pseudo.</p>
-        <input id="username" type="text">
+        <img class="logo" src="src/logo-extended.svg" width="50%" margin-bottom="25px">
+
+        <input id="username" type="text" placeholder="Ton pseudo">
         <div class="choice">
-            <button onclick="host()">Host the game</button>
-            <button onclick="showGuestMenu()">Enter in a game</button>
+            <button onclick="host()">Créer une partie</button>
+            <button onclick="showGuestMenu()">Rejoindre une partie</button>
+            <button class="botButton" onclick="startSolo()">Jouer contre le bot</button>
+            <select class="botElo" onchange="botElo = Number(this.value)">
+                <option value="1400">1400 elo</option>
+                <option value="1600" selected>1600 elo</option>
+                <option value="1800">1800 elo</option>
+                <option value="2000">2000 elo</option>
+            </select>
         </div>
+
+
     </div>
     <div id="hostMenu" class="menu">
         <p class="title">Votre code d'hôte est :</p>
@@ -60,12 +70,15 @@
 
 
     </div>
-
+    <footer>
+        Bot : <a href="https://github.com/nmrugg/stockfish.js/tree/v19.0.1">Stockfish.js 19</a>
+        (<a href="js/Copying.txt">licence GPLv3</a>)
+    </footer>
     <script src="js/menu.js"></script>
 
     <script src="js/draw.js"></script>
     <script src="js/gamestate.js"></script>
-
+    <script src="js/bot.js"></script>
     <script src="js/animation.js"></script>
     <script type="module" src="js/server.js"></script>
 
