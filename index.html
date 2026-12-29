@@ -3,24 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chess</title>
+    <title>LG Chess : jouer aux échecs en ligne entre amis</title>
+    <meta name="description" content="Jouez aux échecs en ligne avec un ami grâce à un code, ou contre Stockfish. Gratuit, avec des prises animées.">
+    <meta property="og:title" content="LG Chess">
+    <meta property="og:description" content="Des échecs où les pièces volent. Défie un ami !">
+    <meta property="og:image" content="https://gontardlukas.github.io/chess/src/appercus.png">    
     <link rel="stylesheet" href="style/global.css">
     <link rel="icon" type="image/x-icon" href="src/logo.svg">
 </head>
 <body>
     <div id="userMenu" class="menu">
         <img class="logo" src="src/logo-extended.svg" width="50%" margin-bottom="25px">
-
+        <h1 class="intro">Jouer aux échecs en ligne entre amis</h1>
+        <p class="about">Crée une partie, envoie le code à un ami ou défie Stockfish.
+        Gratuit, avec des pièces qui volent à chaque prise.</p>
         <input id="username" type="text" placeholder="Ton pseudo">
         <div class="choice">
             <button onclick="host()">Créer une partie</button>
             <button onclick="showGuestMenu()">Rejoindre une partie</button>
             <button class="botButton" onclick="startSolo()">Jouer contre le bot</button>
             <select class="botElo" onchange="botElo = Number(this.value)">
-                <option value="1400">1400 elo</option>
-                <option value="1600" selected>1600 elo</option>
-                <option value="1800">1800 elo</option>
-                <option value="2000">2000 elo</option>
+                <option value="1400">1400 Elo</option>
+                <option value="1600" selected>1600 Elo</option>
+                <option value="1800">1800 Elo</option>
+                <option value="2000">2000 Elo</option>
             </select>
         </div>
 

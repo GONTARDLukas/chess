@@ -7,7 +7,7 @@ function startSolo(){
     myColor = "white"
     window.sendMove = play      // les coups ne passent plus par Firebase
     document.getElementById("player").textContent = "Toi"
-    document.getElementById("oponent").textContent = "Bot"
+    document.getElementById("oponent").textContent = "Bot ("+botElo+")"
     hideUserMenu()
     showChessboard()
     if (ready) draw()

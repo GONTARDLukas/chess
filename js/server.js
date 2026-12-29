@@ -90,3 +90,5 @@ function startGame(color){
 setInterval(() => {
     if (ready && !animating && queue.length) play(queue.shift())
 }, 50)
+
+onDisconnect(ref(db, `games/${code}`)).remove()
